@@ -1,0 +1,189 @@
+####################################################################################################
+### Metadata (Essential) ###
+### Essential metadata is primarily used to describe the RADAR Dataset. Generally these are the
+### information which are independent of the files, which would be uploaded as part of the Dataset.
+### Keys used in this section will remain mostly same across projects. PLEASE DON'T CHANGE THEM.
+### Our implementation follows RADAR Metadata Schema version 9.2. Please refer to the link below
+### to familiarize yourself with some of the RADAR Keywords used in this document. These are
+### recognized conventions of RADAR and must be used accordingly.
+### Please refer to the link below for metadata schema version 9.2. Using obsolete or deprecated
+### metadata schema is not allowed in RADAR.
+### https://radar.products.fiz-karlsruhe.de/sites/default/files/radar/docs/info/RADAR_Metadaten_Dokumentation_v9.2.pdf
+### Below we describe the meaning for each of the keys in essential metadata and how to provide the
+### values for them. All fields in essential metadata are mandatory for the program to behave correctly.
+####################################################################################################
+### A workspace has to be created in RADAR before hand, which requires coordination with KIT
+### Open Science Library Team(openscience@bibliothek.kit.edu) and RADAR Team(info@radar-service.eu).
+### It needs to be explicitly mentioned while requesting for the workspace, that the RADAR account
+### for the institute 'RADAR IPS(radar@ips.kit.edu)' needs to be the 'curator' of the workspace. Any
+### other person can be an optional 'sub-curator' for it. Having sub-curator is useful to administer
+### small changes in the workspace. In this case IRRADIATION2026 is the name of our workspace.
+workspace: IRRADIATION2026
+### Every Dataset must have a responsible e-mail address. Generally, there's no need to change this
+### unless explicitly desired.
+responsible: radar@ips.kit.edu
+### Creators are the primary authors of paper, which Datasets are associated with. It's an ordered
+### list. The sequence of the entries matters. Hence, please provide the values carefully. Semantic
+### of the items in the list is: FamilyName, GivenName|ORCID
+### Please notice the "|" character. It is a separator between the name of the individual and
+### corresponding ORCID and it must be regarded.
+creators:
+  - Vasilița, Cristina|0000-0003-0140-3859
+  - van de Kamp, Thomas|0000-0001-7390-1318
+  - Tavakoli, Clément|0000-0002-9994-5818
+  - Cecilia, Angelica|0000-0003-0807-4621
+  - Faragó, Tomáš|0009-0006-9824-2797
+  - Hamann, Elias|0000-0002-0623-9069
+  - Zuber, Marcus|0000-0002-2429-6171
+  - Sarkar, Chandan|0009-0001-4374-0231
+### Title of the Dataset. It is generally a format string, meaning it expects some new values to
+### make it complete. The '{}' are the placeholders where these values will eventually seat. Format
+### of this string may depend on the additional metadata. Following is an example from the last
+### project. For another project it may look completely different.
+title: Micro-tomographic data of {} ({})
+### Description of the Dataset. Likewise title field it may also be a format string and depend on
+### the additional metadata. Unless, description is a small and single line the '>' character must
+### be used and long string should be divided into multiple lines in the way described below.
+description: >
+  Processed micro-tomographic scans of {}, scanned at the IMAGE beam line of
+  KIT Light Source. The DNA of the scanned specimens was extracted with the '{}' protocol.
+  The dataset belongs to the article 'Combining insect phenomics and genomics by subsequent
+  synchrotron X-ray imaging and DNA sequencing' by Vasilița et al.
+### All Datasets are associated with a subject area and additional information about it. In the
+### following example BIOLOGY is a recognized RADAR keyword and must be used as appropriate. Please
+### refer to the metadata schema documentation (link above) to discover the recognized keywords for
+### other subject areas and use as needed.
+subject_area: BIOLOGY  # RADAR KeyWord
+### Additional subject area can be any string but recommended to keep it small.
+additional_subject_area: Specimen
+### Each Dataset in RADAR represents a kind of resource and type of the same. Generally, Dataset can
+### be used as generic description of he resource in most cases where as resource type needs to be
+### a specific one. Both of these must be recognized RADAR keywords.
+resource: Dataset  # RADAR KeyWord
+resource_type: IMAGE  # RADAR KeyWord
+### Identical to resource data source fields describes the nature of the data being published. As
+### the example describes, while data_source is a free-text field, data_source_detail must be a
+### recognized RADAR keyword.
+data_source: Insect Specimen
+data_source_detail: ORGANISM  # RADAR Keyword
+### RADAR supports an assortment of license types for the data being published, details of which is
+### available in the metadata schema and RADAR documentation online. For most cases that we dealt
+### with, following license type was a reasonable choice. Must be a RADAR keyword.
+right: CC_BY_4_0_ATTRIBUTION  # RADAR Keyword
+### Language is self-explanatory. Must be a RADAR keyword and generally does not need to be changed.
+language: ENG  # RADAR Keyword
+### Production year of the data must be explicitly provided.
+production_year: 2025
+### These keywords are not to be confused with RADAR keywords. These is list of free-text strings,
+### which RADAR uses to aide the searchability of the Datasets.
+keywords:
+  - synchrotron
+  - micro-CT
+  - digitization
+  - tomography
+  - insect
+  - anatomy
+  - DNA extraction
+### Publishers are generally the institutions, which facilitated the research. Generally, they are
+### also registered with the Research Organization Registry(https://ror.org). Full name of the
+### organization and corresponding RORID must be provided as a list of '|' separated strings as
+### described below.
+publishers:
+  - Karlsruhe Institute of Technology(KIT)|04t3en479
+### Data processing is yet another field identical to `keywords`, geared towards searchability. It
+### describes, what kind of treatment the data have undergone before being published.
+data_processing:
+  - tomographic data acquisition
+  - reconstruction of absorption and phase contrast 32-bit tomograms
+  - blending of both reconstructions
+  - 8-bit conversion
+### List of softwares used to process the data. It's mostly a self-explanatory list of ' - ' separated
+### strings. This format must be regarded. It should include all major software and their version
+### used to process data.
+softwares:
+  - Concert - 0.31.0
+  - ufo-core - 0.17
+  - ufo-filters - 0.17
+  - tofu - 0.14
+### Related information represents technical / methodical meta information that applies to the data.
+### This is useful information to make sense of the Dataset, especially the files attached to it. It
+### can be arbitrarily long and in that case it must provided in the below-described multi-line fashion
+### explicitly using the '>' character shown. Unlike the `description` field above, in the following
+### example the string in enclosed in "" because of the use of ':' character inside. This character
+### is part of YAML specification and creates problem in a string unless enclosed inside "".
+related_information: >
+  "Monochromatic beam (DMM): energy = 15.2 keV; filter = 3 mm pyrolytic graphite;
+  projections = 1500 (S), 3000 (M) or 6000 (L); fps = 50. Filtered polychromatic beam (WB):
+  energy = 16.5 keV; filter = 10 mm pyrolytic graphite; projections = 1500 (S), 3000 (M) or
+  6000 (L); fps = 125"
+### Funding information is essential. Major funding organizations are also registered in Research
+### Organization Registry(https://ror.org). Funding information is provided as a list of '|' separated
+### strings with following semantic: Funder|RORID|Grant.
+funding:
+  - BMFTR|04pz7b180|05K2022
+  - DFG|018mejw64|INST 35/1503-1 FUGG
+####################################################################################################
+####################################################################################################
+### Metadata (Additional) ###
+### Additional metadata corresponds to the information which should be helpful to augment the
+### essential metadata and select files to be uploaded as part of creating the Dataset. Latter is
+### the most important purpose of additional metadata. Some of the keys (especially the nested ones)
+### will differ across projects.
+### The program and this meta configuration are only useful when we need to handle data at a large
+### scale e.g., in the scenarios, where we are creating multiple datasets, each of which should
+### contain multiple files as attachments. We are trying to handle repetitive tasks. We need to
+### organize our data in such a way that there are some common patterns. Additional metadata captures
+### these patterns. Following example of data organization is the context in which the example
+### additional metadata works.
+
+### nj4412@ips-reco-02:/mnt/LSDF/ht-01/2024_01_irradiation/datasets_for_paper$ ll
+### total 479
+### drwxrws--- 17 jg4544 IPS-HT-LSDF  32768 Feb 17 11:12 ./
+### drwxrws--- 11 jg4544 IPS-HT-LSDF   8192 Jan 27 11:24 ../
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb  5 16:54 D_suzukii_HT/
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb  5 16:53 D_suzukii_MU/
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb 13 10:24 D_suzukii_QE/
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb  5 16:54 D_suzukii_Qi/
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb 16 17:23 D_suzukii_Xi/
+### -rw-rw----  1 on1755 IPS-HT-LSDF 174054 Feb 13 10:29 file_naming_pattern.pdf
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb  5 17:09 L_japonica_HT/
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb  5 17:08 L_japonica_MU/
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb 13 10:24 L_japonica_QE/
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb 12 17:19 L_japonica_Qi/
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb 12 11:41 L_japonica_Xi/
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb  5 16:57 S_granarius_HT/
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb  5 16:51 S_granarius_MU/
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb 13 10:24 S_granarius_QE/
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb  5 16:53 S_granarius_Qi/
+### drwxrws---  2 on1755 IPS-HT-LSDF   4096 Feb  5 16:53 S_granarius_Xi/
+
+### There are multiple 'tif' files in each of the directories. Each directory will contribute to
+### creating a single Dataset and corresponding files will be uploaded as attachments. The single pdf
+### files will be a common resource for all Datasets.
+### For the program to work it is recommended to organize the data in this manner i.e., a directory
+### per Dataset.
+####################################################################################################
+### Parent directory is root, where all resources for the Datasets should be located.
+parent_directory: /mnt/LSDF/ht-01/2024_01_irradiation/datasets_for_paper
+### List of file extensions, which should be selected for upload with each Dataset. In this example
+### We only have 'tif' files.
+include_extensions:
+  - tif
+### Any common resource that should be part of all Datasets. If no such requirements exist, then
+### the field common_resources MUST BE REMOVED.
+common_resources:
+  - file_naming_pattern.pdf
+### Specifications in this example is a nested dictionary, which leads the correct formatting of
+### title and description for each Dataset.
+specifications:
+  species:
+    granarius: Sitophilus granarius
+    suzukii: Drosophila suzukii
+    japonica: Leptopilina japonica
+  extraction_protocols:
+    QE: Quick Extract Lucigen (gentle)
+    HT: HotSHOT (gentle)
+    Qi: Qiagen DNeasy (proteinase K-based)
+    Xi: Xiril (proteinase K-based)
+    MU: QIAamp (proteinase K-based; targets museum specimens)
+####################################################################################################

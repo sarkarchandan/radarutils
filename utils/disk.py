@@ -48,5 +48,5 @@ def make_dataset_candidates_from(meta: Meta) -> None:
     state_df.to_excel(DATASET_RECORD, index=False)
 
 if __name__ == "__main__":
-    metadata = Metadata(file="meta/irradiation.yaml")
+    metadata = Metadata(file="meta/meta.yaml")
     payload = make_dataset_candidates_from(meta=metadata.content)

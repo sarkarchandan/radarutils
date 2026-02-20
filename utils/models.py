@@ -241,7 +241,7 @@ def create_dataset_model(workspace_id: str, metadata: Meta, **kwargs) -> Dataset
 
 
 if __name__ == "__main__":
-    metadata = Metadata(file="meta/irradiation.yaml")
+    metadata = Metadata(file="meta/meta.yaml")
     payload = create_dataset_model(
         workspace_id="dummy",
         metadata=metadata.content,

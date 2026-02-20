@@ -80,7 +80,7 @@ def create_dataset(
 
 
 if __name__ == "__main__":
-    meta = Metadata(file="meta/irradiation.yaml").content
+    meta = Metadata(file="meta/meta.yaml").content
     record: pd.DataFrame = pd.read_excel(DATASET_RECORD, na_filter=False)
     start: float = time.time()
     LOGGER.setLevel(logging.DEBUG)

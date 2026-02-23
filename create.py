@@ -69,7 +69,8 @@ def create_dataset(
                     file_name=file_name, file_path=file_path, to=ds_id, logger=logger)
                 if not ok:
                     logger.info(f"could not upload: {file_path}, response: {resp}")
-                logger.info(f"uploaded file: {file_name} to dataset: {ds_title}")
+                else:
+                    logger.info(f"uploaded file: {file_name} to dataset: {ds_title}")
             record.loc[record["Directory"] == directory, "Dataset_ID"] = ds_id
     except Exception:
         exc_type, exc_val, exc_tb = sys.exc_info()
